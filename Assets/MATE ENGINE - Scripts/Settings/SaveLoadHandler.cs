@@ -169,6 +169,13 @@ public class SaveLoadHandler : MonoBehaviour
         public bool enableHusbandoMode = false;
         public bool enableAutoMemoryTrim = false;
 
+        public bool llmUseRemote = false;
+        public string llmApiEndpoint = "";
+        public string llmApiHost = "http://localhost";
+        public int llmApiPort = 13333;
+        public string llmApiKey = "";
+        public string llmLocalModelPath = "llama-3.2-3b-instruct-q4_k_m.gguf";
+
         public int settingsVersion = 0;
         public bool alarmsEnabled = true;
         public bool enableMinecraftMessages = false;
@@ -217,6 +224,11 @@ public class SaveLoadHandler : MonoBehaviour
         if (string.IsNullOrEmpty(data.selectedParticleTheme)) data.selectedParticleTheme = "Standard";
         if (data == null) data = new SettingsData();
         if (data.alarms == null) data.alarms = new List<SettingsData.AlarmEntry>();
+        if (string.IsNullOrEmpty(data.llmApiHost)) data.llmApiHost = "http://localhost";
+        if (data.llmApiPort <= 0) data.llmApiPort = 13333;
+        if (data.llmApiEndpoint == null) data.llmApiEndpoint = "";
+        if (data.llmApiKey == null) data.llmApiKey = "";
+        if (string.IsNullOrEmpty(data.llmLocalModelPath)) data.llmLocalModelPath = "llama-3.2-3b-instruct-q4_k_m.gguf";
         if (data.settingsVersion < 1)
         {
             data.settingsVersion = 1;

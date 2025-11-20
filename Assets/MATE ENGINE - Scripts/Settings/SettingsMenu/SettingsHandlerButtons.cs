@@ -16,6 +16,7 @@ public class SettingsHandlerButtons : MonoBehaviour
     public SettingsHandlerLights lightsHandler;
     public SettingsHandlerAccessory accessoryHandler;
     public SettingsHandlerBigScreen bigScreenHandler;
+    public LLMSettingsWindow llmSettingsHandler;
 
     public VRMLoader vrmLoader;
     public GameObject uniWindowControllerObject;
@@ -36,6 +37,9 @@ public class SettingsHandlerButtons : MonoBehaviour
 
     private void OnApplyClicked()
     {
+        if (llmSettingsHandler == null)
+            llmSettingsHandler = FindFirstObjectByType<LLMSettingsWindow>();
+
         togglesHandler?.ApplySettings();
         slidersHandler?.ApplySettings();
         dropdownsHandler?.ApplySettings();
@@ -43,12 +47,16 @@ public class SettingsHandlerButtons : MonoBehaviour
         lightsHandler?.ApplySettings();
         accessoryHandler?.ApplySettings();
         bigScreenHandler?.ApplySettings();
+        llmSettingsHandler?.ApplySettings();
         SaveLoadHandler.Instance.SaveToDisk();
         SaveLoadHandler.ApplyAllSettingsToAllAvatars();
     }
 
     private void OnResetClicked()
     {
+        if (llmSettingsHandler == null)
+            llmSettingsHandler = FindFirstObjectByType<LLMSettingsWindow>();
+
         togglesHandler?.ResetToDefaults();
         slidersHandler?.ResetToDefaults();
         dropdownsHandler?.ResetToDefaults();
@@ -57,6 +65,7 @@ public class SettingsHandlerButtons : MonoBehaviour
         lightsHandler?.ResetAllLightTogglesToDefault();
         accessoryHandler?.ResetToDefaults();
         bigScreenHandler?.ResetToDefaults();
+        llmSettingsHandler?.ResetToDefaults();
         if (vrmLoader != null) vrmLoader.ResetModel();
         SaveLoadHandler.Instance.SaveToDisk();
     }
